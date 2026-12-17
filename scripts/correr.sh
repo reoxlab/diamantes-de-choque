@@ -2,7 +2,7 @@
 set -e
 source /opt/openfoam${1:-13}/etc/bashrc
 python3 scripts/caso.py
-cd casos/campana
+cd casos/chorro
 blockMesh > log.malla
 checkMesh > log.check
 foamRun > log.solver

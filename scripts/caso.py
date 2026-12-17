@@ -2,7 +2,7 @@
 from pathlib import Path
 import math, shutil
 perfil=[(0,.05,0),(.04,.05,8),(.08,.029,10),(.095,.025,4),(.105,.025,4),(.13,.034,7),(.16,.043,8),(.19,.048,8),(.22,.05,9),(.52,.05,80),(.92,.05,56)]
-base=Path('casos/campana')
+base=Path('casos/chorro')
 def crear():
     """Escribe malla y fronteras en base, sin argumentos ni retorno. El eje colapsa dos vértices."""
     shutil.copytree('scripts/base',base,dirs_exist_ok=True)
@@ -27,10 +27,10 @@ def crear():
     m='vertices ( '+' '.join('(%g %.12g %.12g)'%p for p in puntos)+' );\nblocks (\n'+'\n'.join(bloques)+'\n);\nboundary (\n'
     for k,c in caras.items():m+=k+' { type '+tipos.get(k,'patch')+'; faces ('+' '.join(c)+'); }\n'
     (base/'system/blockMeshDict').write_text(cabecera('blockMeshDict','dictionary')+m+');\n')
-    for k,d,val,ent,sal in [('U','velocity','(0 0 0)','zeroGradient','zeroGradient'),('p','pressure','101325','fixedValue; value uniform 1350000','fixedValue; value uniform 101325'),('T','temperature','300','fixedValue; value uniform 1200','inletOutlet; inletValue uniform 300; value uniform 300')]:
+    for k,d,val,ent,sal in [('U','velocity','(0 0 0)','zeroGradient','zeroGradient'),('p','pressure','101325','totalPressure; psi psi; gamma 1.4; p0 uniform 1350000; value uniform 1350000','fixedValue; value uniform 101325'),('T','temperature','300','totalTemperature; psi psi; gamma 1.4; T0 uniform 1200; value uniform 1200','inletOutlet; inletValue uniform 300; value uniform 300')]:
         s=cabecera(k,'volVectorField' if k=='U' else 'volScalarField')+f'dimensions [{d}];\ninternalField uniform {val};\nboundaryField\n{{\n'
         for zona in caras:
-            tipo=dict(entrada=ent,pared='slip' if k=='U' else 'zeroGradient',salida=sal,exterior=sal).get(zona,tipos.get(zona))
+            tipo=dict(entrada=ent,pared='slip' if k=='U' else 'zeroGradient',salida='zeroGradient',exterior=sal).get(zona,tipos.get(zona))
             s+=f'{zona} {{ type {tipo}; }}\n'
         (base/'0'/k).write_text(s+'}\n')
 def cabecera(nombre,clase):
