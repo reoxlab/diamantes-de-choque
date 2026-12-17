@@ -95,7 +95,7 @@ def dibujar(n):
 def producir():
     """Codifica sin archivos intermedios y propaga errores del codificador. Sin argumentos ni retorno."""
     wav=Path.home()/f'musica-reoxlab/reoxlab-tema-{musica}-45s-norm.wav'
-    cmd=f'ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i {wav} -t 45 -c:v libx264 -threads 5 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart {slug}-9x16-v100.mp4'
+    cmd=f'ffmpeg -loglevel error -y -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 30 -i - -i {wav} -t 45 -c:v libx264 -threads 5 -preset veryfast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart {slug}-9x16-v110.mp4'
     proc=subprocess.Popen(cmd.split(),stdin=subprocess.PIPE)
     for n in range(1350):
         im=dibujar(n)

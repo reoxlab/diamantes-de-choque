@@ -23,3 +23,30 @@ Se utilizó el tema propio CC0 1.0 en su variante epica, índice 0 del hash MD5 
 Se verificaron 1 350 fotogramas H.264 a 1 080 × 1 920 píxeles y 30 fps. Las pistas de vídeo y audio duran 45,000 s. Se obtuvo audio AAC estéreo a 48 kHz con volumen medio de −16,3 dB y máximo de −0,9 dB. El MD5 del MP4 es `410d2ca949c976edb0a4ceabc6a621d6`.
 
 Se extrajeron y revisaron los PNG a 0, 6, 22, 30, 39 y 43,5 s. Se revisó también el perfil a los 33 s tras ampliar su escala hasta −500 m/s. Se ejecutó `python3 -m pytest -q` con resultado `9 passed`.
+
+
+## Re-corrida v1.1.0 en HAL (2026-12-17)
+
+Con el sí expreso de Francisco se re-corrió en HAL con OpenFOAM 14 hasta
+10 ms, paso adaptativo (deltaT inicial 6e-8 s, maxCo 0,5, maxDeltaT
+2,5e-7 s, escritura cada 100 µs; 100 tiempos positivos, Courant máximo
+registrado 0,504, 1 130 s de cálculo). Inspección ParaView del último
+tiempo en resultados/paraview-chorro.png: Mach máximo 4,20781, idéntico
+al de los campos extraídos.
+
+Cifras v1.1.0 frente a v1.0.0: Mach máximo 4,208 (4,164); presión de
+salida 42,2 kPa (42,0 kPa); disco a 22,5 mm del labio (18,8 mm); salto
+térmico +739 K (+690 K); empuje 3,19 kN (3,20 kN). El disco NO converge:
+la oscilación del primer cruce sónico en la ventana final (9,1-10,0 ms)
+es de 52,5 mm, mayor que los 15,0 mm de la ventana final de la v1.0.0
+(3,55-4,00 ms); el chorro sigue oscilando a los 10 ms y las cifras de
+pantalla son del último instante.
+
+Como cambiaron las cifras de pantalla se re-renderizó v1.1.0 (45,0 s,
+1 080 x 1 920, 1 350 fotogramas, audio AAC 48 kHz, volumen medio
+-16,3 dB y máximo -0,9 dB; tema propio CC0 1.0 variante epica). MD5 del
+MP4 4de878f312898237c5dfecce38727c90. Se leyeron fotogramas a 0, 22,
+27,5, 30, 37,5, 39 y 43,5 s: logo, crédito OpenFOAM, 42,2 kPa, Mach 4,2,
++739 K y tarjeta de suscripción correctos. pytest: 9 passed. Vídeo,
+portada y textos se sustituyeron en los tres crons del 7 de abril de
+2027 sin duplicados.

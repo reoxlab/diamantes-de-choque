@@ -1,14 +1,14 @@
-# Diamantes de choque · Reox Lab v1.0.0
+# Diamantes de choque · Reox Lab v1.1.0
 
 Se calcula el arranque de una tobera de 0,22 m de longitud con una garganta de 50 mm de diámetro y una salida de 100 mm. La relación de áreas es 4. Se fija una presión total de 1,35 MPa y una temperatura total de 1 200 K en la alimentación. Al inicio se tiene aire en reposo a 101 325 Pa y 300 K en todo el dominio.
 
 ## Modelo y discretización
 
-Se resuelven las ecuaciones de Euler con el módulo `shockFluid` de OpenFOAM 13 en Magi. Se considera aire ideal de masa molar 28,96 kg/kmol y calor específico a presión constante de 1 005 J/(kg K). La razón de calores específicos es 1,39992, redondeada a 1,4 en las condiciones de entrada. Se imponen paredes adiabáticas con deslizamiento, presión ambiente en el contorno radial y gradiente axial nulo en la frontera de descarga.
+Se resuelven las ecuaciones de Euler con el módulo `shockFluid` de OpenFOAM 14 en HAL. Se considera aire ideal de masa molar 28,96 kg/kmol y calor específico a presión constante de 1 005 J/(kg K). La razón de calores específicos es 1,39992, redondeada a 1,4 en las condiciones de entrada. Se imponen paredes adiabáticas con deslizamiento, presión ambiente en el contorno radial y gradiente axial nulo en la frontera de descarga.
 
 Se utiliza una cuña de 4° con 7 456 celdas y una sola capa azimutal. El perfil de la campana se interpola por tramos entre los puntos de `scripts/caso.py`. Se distribuyen 16 anillos en la tobera y se agregan 32 en el exterior. El espaciamiento axial es de 2,5 mm en la garganta, 3,33 mm antes del labio y 3,75 mm en el primer tramo del chorro. El dominio termina a 0,92 m de la entrada y a 0,35 m del eje.
 
-Se emplea el esquema de Kurganov con reconstrucción de van Leer y Euler explícito en el tiempo. Se guardan campos cada 50 µs. En `resultados/campos.npz`, las matrices a y b corresponden al interior y al anillo exterior. Los índices indican tiempo, radio, posición axial y variable. Se guardan, en orden, Mach, temperatura, presión, densidad y velocidades axial y radial en el Sistema Internacional.
+Se emplea el esquema de Kurganov con reconstrucción de van Leer y Euler explícito en el tiempo. Se guardan campos cada 100 µs. En `resultados/campos.npz`, las matrices a y b corresponden al interior y al anillo exterior. Los índices indican tiempo, radio, posición axial y variable. Se guardan, en orden, Mach, temperatura, presión, densidad y velocidades axial y radial en el Sistema Internacional.
 
 ## Medición y alcance
 
@@ -22,10 +22,10 @@ Se omiten la combustión, la química, la viscosidad y la radiación. La simetr�
 
 ## Reproducción
 
-Desde la raíz se requiere Bash, OpenFOAM 13 en `/opt/openfoam13`, Python 3 con NumPy, SciPy, Pillow, pytest y ParaView, Xvfb y FFmpeg con libx264. Para reproducir la tipografía se usa `~/.fonts/Montserrat-Variable.ttf`. El archivo de música propia CC0 1.0 se lee de `~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`.
+Desde la raíz se requiere Bash, OpenFOAM 14 en `/opt/openfoam14`, Python 3 con NumPy, SciPy, Pillow, pytest y ParaView, Xvfb y FFmpeg con libx264. Para reproducir la tipografía se usa `~/.fonts/Montserrat-Variable.ttf`. El archivo de música propia CC0 1.0 se lee de `~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`.
 
 ```bash
-bash scripts/correr.sh
+bash scripts/correr.sh 14
 python3 scripts/campos.py
 xvfb-run -a python3 scripts/inspeccion.py
 python3 scripts/medir.py
@@ -38,10 +38,25 @@ python3 -m pytest -q
 
 Con los campos archivados se puede comenzar en `medir.py`. Para regenerar la inspección de ParaView se requiere el caso completo. Los tiempos de OpenFOAM se conservan localmente y se excluyen de Git.
 
-## Resultados a los 4,00 ms
+## Resultados a los 10,00 ms (re-corrida v1.1.0)
 
-Se obtiene una presión media de salida de 41 991 Pa frente a los 101 325 Pa impuestos en el ambiente. El máximo del chorro es Mach 4,164. En el eje se pasa de Mach 4,08 a 0,21 entre los puntos de muestreo. La temperatura aumenta de 281,18 K a 971,52 K. La diferencia de 690,35 K se calcula antes de redondear ambas temperaturas.
+Re-corrida en HAL con OpenFOAM 14, paso adaptativo con Courant máximo 0,5
+(máximo registrado 0,504) hasta 10 ms, frente a los 4 ms con paso fijo de
+la v1.0.0. Se obtiene una presión media de salida de 42 243 Pa frente a los
+101 325 Pa impuestos en el ambiente. El máximo del chorro es Mach 4,208.
+En el eje se pasa de Mach 4,17 a 0,53 entre los puntos de muestreo. La
+temperatura aumenta de 274,91 K a 1 013,71 K. La diferencia de 738,80 K se
+calcula antes de redondear ambas temperaturas.
 
-Se mide un empuje de 3 195 N. El caudal en la garganta es de 3,014 kg/s, un 2,53 % por debajo de la referencia isentrópica, mientras que en la salida se obtienen 2,998 kg/s. La discrepancia relativa entre las dos secciones es de 0,53 %. El promedio de Mach ponderado por área alcanza 1,044 en la sección a 98,75 mm de la entrada.
+Se mide un empuje de 3 185 N. El caudal en la garganta es de 3,014 kg/s y
+en la salida se obtienen 2,998 kg/s. La discrepancia relativa entre las dos
+secciones es de 0,52 %. El promedio de Mach ponderado por área alcanza
+1,044 en la sección a 98,75 mm de la entrada.
 
-Entre 3,55 y 4,00 ms se obtiene un recorrido del empuje de 2,55 % respecto a su media. En cambio, el primer cruce sónico se desplaza de 3,75 a 18,75 mm del labio. Se observa incluso una región con velocidad axial negativa detrás del choque. La posición y el salto térmico corresponden al último instante y queda pendiente la validación de un régimen estacionario del chorro.
+Entre 9,1 y 10,0 ms se obtiene un recorrido del empuje de 1,91 % respecto
+a su media. En cambio, el primer cruce sónico NO converge: en esa ventana
+final se desplaza de 3,75 a 56,25 mm del labio (oscilación de 52,5 mm,
+frente a 15,0 mm entre 3,55 y 4,00 ms en la v1.0.0), y el último instante
+lo sitúa a 22,5 mm. La posición y el salto térmico corresponden al último
+instante de un transitorio oscilante; no se afirma un régimen estacionario
+del disco. Queda pendiente evaluar malla más fina y datos experimentales.

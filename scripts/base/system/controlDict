@@ -10,17 +10,17 @@ solver shockFluid;
 startFrom startTime;
 startTime 0;
 stopAt endTime;
-endTime 0.004;
-deltaT 2.5e-7;
+endTime 0.010;
+deltaT 6e-8;
 writeControl adjustableRunTime;
-writeInterval 0.00005;
+writeInterval 0.0001;
 purgeWrite 0;
 writeFormat ascii;
 writePrecision 8;
 runTimeModifiable true;
-adjustTimeStep no;
-maxCo 0.55;
-maxDeltaT 2e-5;
+adjustTimeStep yes;
+maxCo 0.5;
+maxDeltaT 2.5e-7;
 functions
 {
     mach
