@@ -6,7 +6,7 @@ def disco(c):
     m=c[0,:,0]
     return int(np.where((x[:-1]>.22)&(m[:-1]>1)&(m[1:]<=1))[0][0])
 def medir():
-    """Devuelve indicadores en SI. Se muestrea a dos celdas de cada lado del cruce."""
+    """Devuelve indicadores en SI. Se muestrea a 2,5 pasos axiales de cada lado del cruce."""
     c=a[-1]
     j=disco(c)
     ventana=F[-10:,i]

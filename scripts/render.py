@@ -77,13 +77,13 @@ def dibujar(n):
         p.text((77,y+85),nota,font=fuente(37),fill=blanco,stroke_width=3,stroke_fill=fondo)
     if 32<=t<36:
         # Perfil sobre el eje, alineado con la coordenada vertical de la simulación.
-        p.rounded_rectangle((748,labio+10,946,998),18,fill=(16,17,23,220))
-        texto(p,labio+56,'U (m/s)',30,blanco,846)
-        for velocidad in (0,1500):
-            px=770+velocidad*.098
-            p.line((px,labio+120,px,972),fill='#6a737d',width=2)
-            texto(p,labio+97,str(velocidad),23,blanco,px)
-        pts=[(770+.098*vel,(z-inicio)*escala) for z,vel in zip(x,a[-1,0,:,4]) if labio+120<(z-inicio)*escala<972]
+        p.rounded_rectangle((748,labio-140,946,998),18,fill=(16,17,23,220))
+        texto(p,labio-98,'U axial (m/s)',25,blanco,846)
+        for velocidad in (-500,0,1500):
+            px=808+velocidad*.070
+            p.line((px,labio-28,px,972),fill='#6a737d',width=2)
+            texto(p,labio-55,str(velocidad),19,blanco,px-3 if velocidad<0 else px+4)
+        pts=[(808+.070*vel,(z-inicio)*escala) for z,vel in zip(x,a[-1,0,:,4]) if labio-28<(z-inicio)*escala<972]
         p.line(pts,fill=oro,width=5)
     im.paste(panel,(0,370))
     h.rectangle((0,370,1079,373),fill=oro)

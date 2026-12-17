@@ -32,6 +32,16 @@ python3 scripts/medir.py
 python3 -m pytest -q
 python3 scripts/render.py
 bash scripts/verificar.sh
+python3 scripts/publicacion.py
+python3 -m pytest -q
 ```
 
 Con los campos archivados se puede comenzar en `medir.py`. Para regenerar la inspección de ParaView se requiere el caso completo. Los tiempos de OpenFOAM se conservan localmente y se excluyen de Git.
+
+## Resultados a los 4,00 ms
+
+Se obtiene una presión media de salida de 41 991 Pa frente a los 101 325 Pa impuestos en el ambiente. El máximo del chorro es Mach 4,164. En el eje se pasa de Mach 4,08 a 0,21 entre los puntos de muestreo. La temperatura aumenta de 281,18 K a 971,52 K. La diferencia de 690,35 K se calcula antes de redondear ambas temperaturas.
+
+Se mide un empuje de 3 195 N. El caudal en la garganta es de 3,014 kg/s, un 2,53 % por debajo de la referencia isentrópica, mientras que en la salida se obtienen 2,998 kg/s. La discrepancia relativa entre las dos secciones es de 0,53 %. El promedio de Mach ponderado por área alcanza 1,044 en la sección a 98,75 mm de la entrada.
+
+Entre 3,55 y 4,00 ms se obtiene un recorrido del empuje de 2,55 % respecto a su media. En cambio, el primer cruce sónico se desplaza de 3,75 a 18,75 mm del labio. Se observa incluso una región con velocidad axial negativa detrás del choque. La posición y el salto térmico corresponden al último instante y queda pendiente la validación de un régimen estacionario del chorro.
