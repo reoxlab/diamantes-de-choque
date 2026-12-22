@@ -4,7 +4,7 @@ Se calcula el arranque de una tobera de 0,22 m de longitud con una garganta de 5
 
 ## Modelo y discretización
 
-Se resuelven las ecuaciones de Euler con el módulo `shockFluid` de OpenFOAM 14 en HAL. Se considera aire ideal de masa molar 28,96 kg/kmol y calor específico a presión constante de 1 005 J/(kg K). La razón de calores específicos es 1,39992, redondeada a 1,4 en las condiciones de entrada. Se imponen paredes adiabáticas con deslizamiento, presión ambiente en el contorno radial y gradiente axial nulo en la frontera de descarga.
+Se resuelven las ecuaciones de Euler con el módulo `shockFluid` de OpenFOAM 14 en local. Se considera aire ideal de masa molar 28,96 kg/kmol y calor específico a presión constante de 1 005 J/(kg K). La razón de calores específicos es 1,39992, redondeada a 1,4 en las condiciones de entrada. Se imponen paredes adiabáticas con deslizamiento, presión ambiente en el contorno radial y gradiente axial nulo en la frontera de descarga.
 
 Se utiliza una cuña de 4° con 7 456 celdas y una sola capa azimutal. El perfil de la campana se interpola por tramos entre los puntos de `scripts/caso.py`. Se distribuyen 16 anillos en la tobera y se agregan 32 en el exterior. El espaciamiento axial es de 2,5 mm en la garganta, 3,33 mm antes del labio y 3,75 mm en el primer tramo del chorro. El dominio termina a 0,92 m de la entrada y a 0,35 m del eje.
 
@@ -22,7 +22,7 @@ Se omiten la combustión, la química, la viscosidad y la radiación. La simetr�
 
 ## Reproducción
 
-Desde la raíz se requiere Bash, OpenFOAM 14 en `/opt/openfoam14`, Python 3 con NumPy, SciPy, Pillow, pytest y ParaView, Xvfb y FFmpeg con libx264. Para reproducir la tipografía se usa `~/.fonts/Montserrat-Variable.ttf`. El archivo de música propia CC0 1.0 se lee de `~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`.
+Desde la raíz se requiere Bash, OpenFOAM 14 en `/opt/openfoam14`, Python 3 con NumPy, SciPy, Pillow, pytest y ParaView, Xvfb y FFmpeg con libx264. Para reproducir la tipografía se usa `Montserrat instalada`. El archivo de música propia CC0 1.0 se lee de `assets/`.
 
 ```bash
 bash scripts/correr.sh 14
@@ -40,7 +40,7 @@ Con los campos archivados se puede comenzar en `medir.py`. Para regenerar la ins
 
 ## Resultados a los 10,00 ms (re-corrida v1.1.0)
 
-Re-corrida en HAL con OpenFOAM 14, paso adaptativo con Courant máximo 0,5
+Re-corrida en local con OpenFOAM 14, paso adaptativo con Courant máximo 0,5
 (máximo registrado 0,504) hasta 10 ms, frente a los 4 ms con paso fijo de
 la v1.0.0. Se obtiene una presión media de salida de 42 243 Pa frente a los
 101 325 Pa impuestos en el ambiente. El máximo del chorro es Mach 4,208.
